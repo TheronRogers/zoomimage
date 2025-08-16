@@ -64,6 +64,7 @@ class SubsamplingCore constructor(
     val zoomableBridge: ZoomableBridge,
     val onReadyChanged: (SubsamplingCore) -> Unit,
     val onTileChanged: (SubsamplingCore) -> Unit,
+    var applyExifOrientation: Boolean = true
 ) {
 
     private var coroutineScope: CoroutineScope? = null
@@ -372,6 +373,7 @@ class SubsamplingCore constructor(
                 subsamplingImage = subsamplingImage,
                 contentSize = contentSize,
                 regionDecoders = regionDecoders,
+                applyExifOrientation = applyExifOrientation
             )
             if (tileDecoderResult.isFailure
                 && tileDecoderResult.exceptionOrNull() !is CancellationException

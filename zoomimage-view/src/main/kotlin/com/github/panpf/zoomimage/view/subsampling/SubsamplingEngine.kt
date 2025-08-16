@@ -46,7 +46,10 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * @see com.github.panpf.zoomimage.view.test.subsampling.SubsamplingEngineTest
  */
-class SubsamplingEngine(val zoomableEngine: ZoomableEngine) {
+class SubsamplingEngine(
+    val zoomableEngine: ZoomableEngine,
+    val applyExifOrientation: Boolean = true
+) {
 
     private var coroutineScope: CoroutineScope? = null
     private val subsamplingCore: SubsamplingCore = SubsamplingCore(
@@ -90,7 +93,8 @@ class SubsamplingEngine(val zoomableEngine: ZoomableEngine) {
             _foregroundTilesState.value = it.foregroundTiles
             _sampleSizeState.value = it.sampleSize
             _imageLoadRectState.value = it.imageLoadRect
-        }
+        },
+        applyExifOrientation = applyExifOrientation
     )
 
     val view: View = zoomableEngine.view
@@ -367,6 +371,13 @@ class SubsamplingEngine(val zoomableEngine: ZoomableEngine) {
      */
     fun setShowTileBounds(showTileBounds: Boolean) {
         _showTileBoundsState.value = showTileBounds
+    }
+
+    /**
+     * Set whether to apply EXIF orientation when decoding images
+     */
+    fun setApplyExifOrientation(apply: Boolean) {
+        subsamplingCore.applyExifOrientation = apply
     }
 
     /**

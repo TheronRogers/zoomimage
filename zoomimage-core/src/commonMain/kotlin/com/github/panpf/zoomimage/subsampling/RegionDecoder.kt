@@ -75,6 +75,7 @@ interface RegionDecoder : AutoCloseable {
         fun create(
             subsamplingImage: SubsamplingImage,
             imageSource: ImageSource,
+            applyExifOrientation: Boolean = true
         ): RegionDecoder
 
         override fun equals(other: Any?): Boolean

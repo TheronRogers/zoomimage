@@ -35,12 +35,15 @@ import com.github.panpf.zoomimage.util.Logger.Level
  * @see com.github.panpf.zoomimage.compose.common.test.ZoomStateTest.testRememberZoomState
  */
 @Composable
-fun rememberZoomState(logLevel: Level? = null): ZoomState {
+fun rememberZoomState(
+    logLevel: Level? = null,
+    applyExifOrientation: Boolean = true
+): ZoomState {
     val logger = rememberZoomImageLogger(level = logLevel)
     val zoomableState = rememberZoomableState(logger)
-    val subsamplingState = rememberSubsamplingState(zoomableState)
-    return remember(logger, zoomableState, subsamplingState) {
-        ZoomState(logger, zoomableState, subsamplingState)
+    val subsamplingState = rememberSubsamplingState(zoomableState, applyExifOrientation)
+    return remember(logger, zoomableState, subsamplingState, applyExifOrientation) {
+        ZoomState(logger, zoomableState, subsamplingState, applyExifOrientation)
     }
 }
 
@@ -65,6 +68,11 @@ open class ZoomState(
      * Used to control the state of subsampling
      */
     val subsampling: SubsamplingState,
+
+    /**
+     * Whether to apply EXIF orientation when decoding images
+     */
+    val applyExifOrientation: Boolean = true
 ) {
 
     /**
@@ -113,5 +121,12 @@ open class ZoomState(
     )
     fun setImageSource(imageSource: ImageSource?): Boolean {
         return subsampling.setImage(imageSource)
+    }
+
+    /**
+     * Set whether to apply EXIF orientation when decoding images
+     */
+    fun setApplyExifOrientation(apply: Boolean) {
+        subsampling.setApplyExifOrientation(apply)
     }
 }

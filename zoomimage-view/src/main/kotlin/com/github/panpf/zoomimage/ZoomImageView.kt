@@ -73,7 +73,8 @@ import kotlinx.coroutines.launch
 open class ZoomImageView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyle: Int = 0
+    defStyle: Int = 0,
+    applyExifOrientation: Boolean = true
 ) : AppCompatImageView(context, attrs, defStyle) {
 
     protected val _zoomableEngine: ZoomableEngine?  // Used when the overridden method is called by the parent class constructor
@@ -140,7 +141,7 @@ open class ZoomImageView @JvmOverloads constructor(
             setAlignment(initScaleType.toAlignment())
             setRtlLayoutDirection(view.layoutDirection == LAYOUT_DIRECTION_RTL)
         }
-        val subsamplingEngine = SubsamplingEngine(zoomableEngine)
+        val subsamplingEngine = SubsamplingEngine(zoomableEngine, applyExifOrientation = applyExifOrientation)
 
         this._subsamplingEngine = subsamplingEngine
         this._zoomableEngine = zoomableEngine
@@ -202,6 +203,13 @@ open class ZoomImageView @JvmOverloads constructor(
     )
     fun setImageSource(imageSource: ImageSource?): Boolean {
         return subsampling.setImage(imageSource)
+    }
+
+    /**
+     * Set whether to apply EXIF orientation when decoding images
+     */
+    fun setApplyExifOrientation(apply: Boolean) {
+        subsampling.setApplyExifOrientation(apply)
     }
 
 

@@ -133,6 +133,7 @@ fun CoilZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true
 ) = CoilZoomAsyncImage(
     state = AsyncImageState(model, imageLoader),
     contentDescription = contentDescription,
@@ -144,7 +145,7 @@ fun CoilZoomAsyncImage(
     alpha = alpha,
     colorFilter = colorFilter,
     filterQuality = filterQuality,
-    zoomState = zoomState,
+    zoomState = if (zoomState === rememberCoilZoomState()) rememberCoilZoomState(applyExifOrientation = applyExifOrientation) else zoomState,
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,
@@ -210,6 +211,7 @@ fun CoilZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true
 ) = CoilZoomAsyncImage(
     state = AsyncImageState(model, imageLoader),
     contentDescription = contentDescription,
@@ -221,7 +223,7 @@ fun CoilZoomAsyncImage(
     alpha = alpha,
     colorFilter = colorFilter,
     filterQuality = filterQuality,
-    zoomState = zoomState,
+    zoomState = if (zoomState === rememberCoilZoomState()) rememberCoilZoomState(applyExifOrientation = applyExifOrientation) else zoomState,
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,

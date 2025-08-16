@@ -45,6 +45,7 @@ suspend fun createTileDecoder(
     subsamplingImage: SubsamplingImage,
     contentSize: IntSizeCompat,
     regionDecoders: List<RegionDecoder.Factory>,
+    applyExifOrientation: Boolean = true
 ): Result<TileDecoder> = runCatching {
     val regionDecoderFactory = regionDecoders
         .plus(defaultRegionDecoder())
@@ -59,7 +60,8 @@ suspend fun createTileDecoder(
     val regionDecoder = withContext(ioCoroutineDispatcher()) {
         runCatching {
             val imageSource = subsamplingImage.imageSource.create()
-            val regionDecoder = regionDecoderFactory.create(subsamplingImage, imageSource)
+            val finalApplyExifOrientation = subsamplingImage.applyExifOrientation ?: applyExifOrientation
+            val regionDecoder = regionDecoderFactory.create(subsamplingImage, imageSource, finalApplyExifOrientation)
             try {
                 val imageInfo = regionDecoder.imageInfo
                 if (externalImageInfo == null || externalImageInfo != imageInfo) {

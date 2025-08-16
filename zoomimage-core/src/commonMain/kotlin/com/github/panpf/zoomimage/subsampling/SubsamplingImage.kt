@@ -22,18 +22,21 @@ package com.github.panpf.zoomimage.subsampling
  * @param imageInfo If imageInfo is not null, the contentOriginSize of Zoomable can be set in advance
  *  to avoid the user's Transform being reset during the initialization process due to setting
  *  contentOriginSize after the initialization is completed.
+ * @param applyExifOrientation If null, uses the global setting. If true/false, overrides the global setting.
  *
  *  @see com.github.panpf.zoomimage.core.common.test.subsampling.SubsamplingImageTest
  */
 data class SubsamplingImage(
     val imageSource: ImageSource.Factory,
-    val imageInfo: ImageInfo? = null
+    val imageInfo: ImageInfo? = null,
+    val applyExifOrientation: Boolean? = null
 ) {
 
     constructor(
         imageSource: ImageSource,
-        imageInfo: ImageInfo? = null
-    ) : this(ImageSource.WrapperFactory(imageSource), imageInfo)
+        imageInfo: ImageInfo? = null,
+        applyExifOrientation: Boolean? = null
+    ) : this(ImageSource.WrapperFactory(imageSource), imageInfo, applyExifOrientation)
 
-    val key: String by lazy { "${imageSource.key}&imageInfo=$imageInfo" }
+    val key: String by lazy { "${imageSource.key}&imageInfo=$imageInfo&applyExifOrientation=$applyExifOrientation" }
 }

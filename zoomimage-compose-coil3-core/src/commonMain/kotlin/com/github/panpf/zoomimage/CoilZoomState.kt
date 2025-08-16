@@ -41,12 +41,13 @@ import kotlinx.collections.immutable.ImmutableList
 fun rememberCoilZoomState(
     subsamplingImageGenerators: ImmutableList<CoilComposeSubsamplingImageGenerator>? = null,
     logLevel: Level? = null,
+    applyExifOrientation: Boolean = true
 ): CoilZoomState {
     val logger: Logger = rememberZoomImageLogger(tag = "CoilZoomAsyncImage", level = logLevel)
     val zoomableState = rememberZoomableState(logger)
-    val subsamplingState = rememberSubsamplingState(zoomableState)
-    return remember(logger, zoomableState, subsamplingState, subsamplingImageGenerators) {
-        CoilZoomState(logger, zoomableState, subsamplingState, subsamplingImageGenerators)
+    val subsamplingState = rememberSubsamplingState(zoomableState, applyExifOrientation)
+    return remember(logger, zoomableState, subsamplingState, subsamplingImageGenerators, applyExifOrientation) {
+        CoilZoomState(logger, zoomableState, subsamplingState, subsamplingImageGenerators, applyExifOrientation)
     }
 }
 
@@ -60,8 +61,9 @@ class CoilZoomState(
     logger: Logger,
     zoomable: ZoomableState,
     subsampling: SubsamplingState,
-    subsamplingImageGenerators: ImmutableList<CoilComposeSubsamplingImageGenerator>?
-) : ZoomState(logger, zoomable, subsampling) {
+    subsamplingImageGenerators: ImmutableList<CoilComposeSubsamplingImageGenerator>?,
+    applyExifOrientation: Boolean = true
+) : ZoomState(logger, zoomable, subsampling, applyExifOrientation) {
 
     val subsamplingImageGenerators: List<CoilComposeSubsamplingImageGenerator> =
         subsamplingImageGenerators.orEmpty()

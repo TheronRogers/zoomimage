@@ -48,6 +48,7 @@ class SkiaRegionDecoder(
     val imageSource: ImageSource,
     imageInfo: ImageInfo? = subsamplingImage.imageInfo,
     bytes: ByteArray? = null,
+    private val applyExifOrientation: Boolean = true
 ) : RegionDecoder {
 
     private val bytes: ByteArray by lazy {
@@ -112,6 +113,7 @@ class SkiaRegionDecoder(
             imageSource = imageSource,
             imageInfo = imageInfo,
             bytes = bytes,
+            applyExifOrientation = applyExifOrientation
         )
     }
 
@@ -157,9 +159,11 @@ class SkiaRegionDecoder(
         override fun create(
             subsamplingImage: SubsamplingImage,
             imageSource: ImageSource,
+            applyExifOrientation: Boolean
         ): SkiaRegionDecoder = SkiaRegionDecoder(
             subsamplingImage = subsamplingImage,
             imageSource = imageSource,
+            applyExifOrientation = applyExifOrientation
         )
 
         override fun equals(other: Any?): Boolean {

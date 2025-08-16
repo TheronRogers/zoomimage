@@ -39,23 +39,29 @@ import java.io.BufferedInputStream
  * @see com.github.panpf.zoomimage.core.android.test.subsampling.internal.AndroidRegionDecoderTest
  */
 class AndroidRegionDecoder(
-    override val subsamplingImage: SubsamplingImage,
-    val imageSource: ImageSource,
-    imageInfo: ImageInfo? = subsamplingImage.imageInfo,
+    subsamplingImage: SubsamplingImage,
+    imageSource: ImageSource,
+    private val applyExifOrientation: Boolean = true
 ) : RegionDecoder {
 
-    private val exifOrientationHelper: ExifOrientationHelper by lazy {
-        val exifOrientation = imageSource.decodeExifOrientation()
-        ExifOrientationHelper(exifOrientation)
+    override val subsamplingImage: SubsamplingImage = subsamplingImage
+    private val imageSource: ImageSource = imageSource
+    private val initialImageInfo: ImageInfo? = subsamplingImage.imageInfo
+
+    private val exifOrientationHelper: ExifOrientationHelper? by lazy {
+        if (applyExifOrientation) {
+            val exifOrientation = imageSource.decodeExifOrientation()
+            ExifOrientationHelper(exifOrientation)
+        } else null
     }
     private var inputStream: BufferedInputStream? = null
     private var bitmapRegionDecoder: BitmapRegionDecoder? = null
 
-    override val imageInfo: ImageInfo by lazy { imageInfo ?: decodeImageInfo() }
+    override val imageInfo: ImageInfo by lazy { initialImageInfo ?: decodeImageInfo() }
 
     private fun decodeImageInfo(): ImageInfo {
         val imageInfo = imageSource.decodeImageInfo()
-        val correctedImageInfo = exifOrientationHelper.applyToImageInfo(imageInfo)
+        val correctedImageInfo = exifOrientationHelper?.applyToImageInfo(imageInfo) ?: imageInfo
         return correctedImageInfo
     }
 
@@ -85,11 +91,10 @@ class AndroidRegionDecoder(
         val options = BitmapFactory.Options().apply {
             inSampleSize = sampleSize
         }
-        val originalRegion = exifOrientationHelper
-            .applyToRect(region, imageInfo.size, reverse = true)
+        val originalRegion = exifOrientationHelper?.applyToRect(region, imageInfo.size, reverse = true) ?: region
         val bitmap = bitmapRegionDecoder!!.decodeRegion(originalRegion.toAndroidRect(), options)
             ?: throw Exception("Invalid image. region decode return null")
-        val correctedBitmap = exifOrientationHelper.applyToBitmap(bitmap)
+        val correctedBitmap = exifOrientationHelper?.applyToBitmap(bitmap) ?: bitmap
         return correctedBitmap
     }
 
@@ -102,7 +107,7 @@ class AndroidRegionDecoder(
         return AndroidRegionDecoder(
             subsamplingImage = subsamplingImage,
             imageSource = imageSource,
-            imageInfo = imageInfo,
+            applyExifOrientation = applyExifOrientation
         )
     }
 
@@ -149,9 +154,11 @@ class AndroidRegionDecoder(
         override fun create(
             subsamplingImage: SubsamplingImage,
             imageSource: ImageSource,
+            applyExifOrientation: Boolean
         ): AndroidRegionDecoder = AndroidRegionDecoder(
             subsamplingImage = subsamplingImage,
             imageSource = imageSource,
+            applyExifOrientation = applyExifOrientation
         )
 
         override fun equals(other: Any?): Boolean {

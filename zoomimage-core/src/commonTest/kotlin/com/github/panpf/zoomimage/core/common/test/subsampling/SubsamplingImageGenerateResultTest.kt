@@ -47,8 +47,15 @@ class SubsamplingImageGenerateResultTest {
     fun testSuccessToString() {
         val imageSource = ImageSource.WrapperFactory(TestImageSource())
         val imageInfo = ImageInfo(101, 202, "image/jpeg")
+        val actual = SubsamplingImageGenerateResult.Success(
+                SubsamplingImage(
+                    imageSource,
+                    imageInfo
+                )
+                ).toString()
+        println("actual: ${actual}")
         assertEquals(
-            expected = "Success(subsamplingImage=SubsamplingImage(imageSource=$imageSource, imageInfo=$imageInfo))",
+            expected = "Success(subsamplingImage=SubsamplingImage(imageSource=$imageSource, imageInfo=$imageInfo, applyExifOrientation=null))",
             actual = SubsamplingImageGenerateResult.Success(
                 SubsamplingImage(
                     imageSource,

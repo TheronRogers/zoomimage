@@ -57,10 +57,13 @@ import kotlinx.coroutines.flow.map
  * @see com.github.panpf.zoomimage.compose.common.test.subsampling.SubsamplingStateTest.testRememberSubsamplingState
  */
 @Composable
-fun rememberSubsamplingState(zoomableState: ZoomableState): SubsamplingState {
+fun rememberSubsamplingState(
+    zoomableState: ZoomableState,
+    applyExifOrientation: Boolean = true
+): SubsamplingState {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val subsamplingState = remember(zoomableState, lifecycle) {
-        SubsamplingState(zoomableState, lifecycle)
+    val subsamplingState = remember(zoomableState, lifecycle, applyExifOrientation) {
+        SubsamplingState(zoomableState, lifecycle, applyExifOrientation)
     }
     return subsamplingState
 }
@@ -73,7 +76,8 @@ fun rememberSubsamplingState(zoomableState: ZoomableState): SubsamplingState {
 @Stable
 class SubsamplingState(
     val zoomableState: ZoomableState,
-    val lifecycle: Lifecycle
+    val lifecycle: Lifecycle,
+    val applyExifOrientation: Boolean = true
 ) : RememberObserver {
 
     private var coroutineScope: CoroutineScope? = null
@@ -119,7 +123,8 @@ class SubsamplingState(
             foregroundTiles = it.foregroundTiles
             sampleSize = it.sampleSize
             imageLoadRect = it.imageLoadRect.toPlatform()
-        }
+        },
+        applyExifOrientation = applyExifOrientation
     )
 
     val logger: Logger = zoomableState.logger
@@ -373,6 +378,13 @@ class SubsamplingState(
      */
     fun setShowTileBounds(showTileBounds: Boolean) {
         _showTileBoundsState.value = showTileBounds
+    }
+
+    /**
+     * Set whether to apply EXIF orientation when decoding images
+     */
+    fun setApplyExifOrientation(apply: Boolean) {
+        subsamplingCore.applyExifOrientation = apply
     }
 
 

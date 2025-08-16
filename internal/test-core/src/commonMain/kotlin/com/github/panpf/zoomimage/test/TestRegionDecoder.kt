@@ -72,7 +72,8 @@ class TestRegionDecoder(
 
         override fun create(
             subsamplingImage: SubsamplingImage,
-            imageSource: ImageSource
+            imageSource: ImageSource,
+            applyExifOrientation: Boolean
         ): RegionDecoder {
             actions?.add("create")
             return TestRegionDecoder(subsamplingImage, imageInfo)

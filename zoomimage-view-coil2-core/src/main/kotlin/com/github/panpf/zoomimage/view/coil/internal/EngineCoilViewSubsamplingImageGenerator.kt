@@ -40,7 +40,7 @@ class EngineCoilViewSubsamplingImageGenerator : CoilViewSubsamplingImageGenerato
     ): SubsamplingImageGenerateResult {
         val imageSource = dataToImageSource(context, imageLoader, result.request)
             ?: return SubsamplingImageGenerateResult.Error("Unsupported data")
-        return SubsamplingImageGenerateResult.Success(SubsamplingImage(imageSource, null))
+        return SubsamplingImageGenerateResult.Success(SubsamplingImage(imageSource, null, null))
     }
 
     override fun equals(other: Any?): Boolean {
