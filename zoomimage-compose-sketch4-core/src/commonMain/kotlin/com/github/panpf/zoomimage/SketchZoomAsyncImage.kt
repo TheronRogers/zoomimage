@@ -91,6 +91,7 @@ import kotlin.math.roundToInt
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.sketch4.core.test.SketchZoomAsyncImageTest.testSketchZoomAsyncImage1
  */
 @Composable
@@ -110,6 +111,7 @@ fun SketchZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true,
 ) = SketchZoomAsyncImage(
     request = requestOf(LocalPlatformContext.current, uri),
     contentDescription = contentDescription,
@@ -121,7 +123,7 @@ fun SketchZoomAsyncImage(
     alpha = alpha,
     colorFilter = colorFilter,
     filterQuality = filterQuality,
-    zoomState = zoomState,
+    zoomState = if (zoomState === rememberSketchZoomState()) rememberSketchZoomState(applyExifOrientation = applyExifOrientation) else zoomState,
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,
@@ -163,6 +165,7 @@ fun SketchZoomAsyncImage(
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.sketch4.core.test.SketchZoomAsyncImageTest.testSketchZoomAsyncImage2
  */
 @Composable
@@ -181,6 +184,7 @@ fun SketchZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true,
 ) {
     zoomState.zoomable.setContentScale(contentScale)
     zoomState.zoomable.setAlignment(alignment)

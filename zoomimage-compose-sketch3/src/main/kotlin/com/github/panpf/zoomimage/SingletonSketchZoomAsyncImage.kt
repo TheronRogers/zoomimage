@@ -74,6 +74,7 @@ import com.github.panpf.zoomimage.compose.zoom.ScrollBarSpec
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.sketch3.test.SingletonSketchZoomAsyncImageTest.testSketchZoomAsyncImage1
  */
 @Composable
@@ -98,6 +99,7 @@ fun SketchZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true,
 ) = SketchZoomAsyncImage(
     imageUri = imageUri,
     contentDescription = contentDescription,
@@ -115,10 +117,11 @@ fun SketchZoomAsyncImage(
     alpha = alpha,
     colorFilter = colorFilter,
     filterQuality = filterQuality,
-    zoomState = zoomState,
+    zoomState = if (zoomState === rememberSketchZoomState()) rememberSketchZoomState(applyExifOrientation = applyExifOrientation) else zoomState,
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,
+    applyExifOrientation = applyExifOrientation,
 )
 
 /**

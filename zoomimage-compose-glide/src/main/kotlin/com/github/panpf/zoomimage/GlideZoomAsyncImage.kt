@@ -123,6 +123,7 @@ import kotlinx.coroutines.launch
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.glide.test.GlideZoomAsyncImageTest.testGlideZoomAsyncImage
  */
 @OptIn(ExperimentalGlideComposeApi::class)
@@ -135,7 +136,8 @@ fun GlideZoomAsyncImage(
     contentScale: ContentScale = ContentScale.Fit,
     alpha: Float = DefaultAlpha,
     colorFilter: ColorFilter? = null,
-    zoomState: GlideZoomState = rememberGlideZoomState(),
+    applyExifOrientation: Boolean = true,
+    zoomState: GlideZoomState = rememberGlideZoomState(applyExifOrientation = applyExifOrientation),
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,

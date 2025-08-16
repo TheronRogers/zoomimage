@@ -35,18 +35,23 @@ import kotlinx.collections.immutable.ImmutableList
 /**
  * Creates and remember a [SketchZoomState]
  *
+ * @param subsamplingImageGenerators Custom subsampling image generators
+ * @param logLevel Custom log level
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
+ *
  * @see com.github.panpf.zoomimage.compose.sketch4.core.test.SketchZoomStateTest.testRememberSketchZoomState
  */
 @Composable
 fun rememberSketchZoomState(
     subsamplingImageGenerators: ImmutableList<SketchComposeSubsamplingImageGenerator>? = null,
-    logLevel: Level? = null
+    logLevel: Level? = null,
+    applyExifOrientation: Boolean = true
 ): SketchZoomState {
     val logger: Logger = rememberZoomImageLogger(tag = "SketchZoomAsyncImage", level = logLevel)
     val zoomableState = rememberZoomableState(logger)
-    val subsamplingState = rememberSubsamplingState(zoomableState)
-    return remember(logger, zoomableState, subsamplingState, subsamplingImageGenerators) {
-        SketchZoomState(logger, zoomableState, subsamplingState, subsamplingImageGenerators)
+    val subsamplingState = rememberSubsamplingState(zoomableState, applyExifOrientation)
+    return remember(logger, zoomableState, subsamplingState, subsamplingImageGenerators, applyExifOrientation) {
+        SketchZoomState(logger, zoomableState, subsamplingState, subsamplingImageGenerators, applyExifOrientation)
     }
 }
 
@@ -60,8 +65,9 @@ class SketchZoomState(
     logger: Logger,
     zoomable: ZoomableState,
     subsampling: SubsamplingState,
-    subsamplingImageGenerators: ImmutableList<SketchComposeSubsamplingImageGenerator>?
-) : ZoomState(logger, zoomable, subsampling) {
+    subsamplingImageGenerators: ImmutableList<SketchComposeSubsamplingImageGenerator>?,
+    applyExifOrientation: Boolean = true
+) : ZoomState(logger, zoomable, subsampling, applyExifOrientation) {
 
     val subsamplingImageGenerators: List<SketchComposeSubsamplingImageGenerator> =
         subsamplingImageGenerators.orEmpty()

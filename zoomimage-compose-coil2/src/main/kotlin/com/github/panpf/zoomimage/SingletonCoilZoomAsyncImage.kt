@@ -77,6 +77,7 @@ import com.github.panpf.zoomimage.compose.zoom.ScrollBarSpec
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.coil2.test.SingletonCoil2ZoomAsyncImageTest.testCoilZoomAsyncImage1
  */
 @Composable
@@ -100,6 +101,7 @@ fun CoilZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true,
 ) = CoilZoomAsyncImage(
     model = model,
     contentDescription = contentDescription,
@@ -116,10 +118,11 @@ fun CoilZoomAsyncImage(
     alpha = alpha,
     colorFilter = colorFilter,
     filterQuality = filterQuality,
-    zoomState = zoomState,
+    zoomState = if (zoomState === rememberCoilZoomState()) rememberCoilZoomState(applyExifOrientation = applyExifOrientation) else zoomState,
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,
+    applyExifOrientation = applyExifOrientation,
 )
 
 

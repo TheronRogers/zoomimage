@@ -65,6 +65,7 @@ import org.koin.compose.koinInject
  * @param scrollBar Controls whether scroll bars are displayed and their style
  * @param onLongPress Called when the user long presses the image
  * @param onTap Called when the user taps the image
+ * @param applyExifOrientation If true, applies EXIF orientation when decoding images. Defaults to true for backward compatibility.
  * @see com.github.panpf.zoomimage.compose.sketch4.test.SingletonSketchZoomAsyncImageTest.testSketchZoomAsyncImage1
  */
 @Composable
@@ -83,6 +84,7 @@ fun SketchZoomAsyncImage(
     scrollBar: ScrollBarSpec? = ScrollBarSpec.Default,
     onLongPress: ((Offset) -> Unit)? = null,
     onTap: ((Offset) -> Unit)? = null,
+    applyExifOrientation: Boolean = true,
 ) = SketchZoomAsyncImage(
     uri = uri,
     contentDescription = contentDescription,
@@ -98,6 +100,7 @@ fun SketchZoomAsyncImage(
     scrollBar = scrollBar,
     onLongPress = onLongPress,
     onTap = onTap,
+    applyExifOrientation = applyExifOrientation,
 )
 
 /**
